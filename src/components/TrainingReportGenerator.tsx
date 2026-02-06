@@ -26,6 +26,7 @@ interface TrainingSession {
   topic: string
   date: string
   hours: string
+  referenceNumber: string
   sponsor: string
   site: string
   content: ContentItem[]
@@ -37,8 +38,9 @@ function TrainingReportGenerator() {
     topic: '',
     date: new Date().toISOString().split('T')[0],
     hours: '',
+    referenceNumber: '',
     sponsor: '',
-    site: 'Epworth Village',
+    site: '',
     content: [{ id: uuidv4(), value: '' }]
   }])
   const [batchStaff, setBatchStaff] = useState<BatchStaff[]>(() => {
@@ -103,8 +105,9 @@ function TrainingReportGenerator() {
         topic: '',
         date: new Date().toISOString().split('T')[0],
         hours: '',
+        referenceNumber: '',
         sponsor: '',
-        site: 'Epworth Village',
+        site: '',
         content: [{ id: uuidv4(), value: '' }]
       }
     ])
@@ -182,10 +185,6 @@ function TrainingReportGenerator() {
                   )}
                 </div>
 
-                <p className="text-sm text-muted-foreground mb-4" style={{ fontFamily: 'var(--font-space)' }}>
-                  Training details for session #{sessionIndex + 1}.
-                </p>
-
                 <div className="space-y-4">
                   <div>
                     <Label htmlFor={`training-topic-${session.id}`} style={{ fontFamily: 'var(--font-space)' }}>
@@ -231,6 +230,22 @@ function TrainingReportGenerator() {
                     </div>
 
                     <div>
+                      <Label htmlFor={`training-ref-${session.id}`} style={{ fontFamily: 'var(--font-space)' }}>
+                        Reference Number
+                      </Label>
+                      <Input
+                        id={`training-ref-${session.id}`}
+                        value={session.referenceNumber}
+                        onChange={(e) => updateTrainingSession(session.id, 'referenceNumber', e.target.value)}
+                        placeholder="Reference #"
+                        className="mt-2"
+                        style={{ fontFamily: 'var(--font-space)' }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
                       <Label htmlFor={`training-sponsor-${session.id}`} style={{ fontFamily: 'var(--font-space)' }}>
                         Training Sponsor
                       </Label>
@@ -243,20 +258,20 @@ function TrainingReportGenerator() {
                         style={{ fontFamily: 'var(--font-space)' }}
                       />
                     </div>
-                  </div>
 
-                  <div>
-                    <Label htmlFor={`training-site-${session.id}`} style={{ fontFamily: 'var(--font-space)' }}>
-                      Training Site
-                    </Label>
-                    <Input
-                      id={`training-site-${session.id}`}
-                      value={session.site}
-                      onChange={(e) => updateTrainingSession(session.id, 'site', e.target.value)}
-                      placeholder="Epworth Village"
-                      className="mt-2"
-                      style={{ fontFamily: 'var(--font-space)' }}
-                    />
+                    <div>
+                      <Label htmlFor={`training-site-${session.id}`} style={{ fontFamily: 'var(--font-space)' }}>
+                        Training Site
+                      </Label>
+                      <Input
+                        id={`training-site-${session.id}`}
+                        value={session.site}
+                        onChange={(e) => updateTrainingSession(session.id, 'site', e.target.value)}
+                        placeholder="Training location"
+                        className="mt-2"
+                        style={{ fontFamily: 'var(--font-space)' }}
+                      />
+                    </div>
                   </div>
 
                   <Separator className="my-4" />
@@ -281,7 +296,7 @@ function TrainingReportGenerator() {
                     <div className="space-y-2 mt-2">
                       {session.content.map((item, index) => (
                         <div key={item.id} className="flex items-center gap-2">
-                          <span className="text-muted-foreground">•</span>
+                          <span className="text-muted-foreground">&#8226;</span>
                           <Input
                             value={item.value}
                             onChange={(e) => updateTrainingContent(session.id, item.id, e.target.value)}
@@ -320,7 +335,7 @@ function TrainingReportGenerator() {
                 Staff List (Bulk Creation)
               </h2>
               <p className="text-sm text-muted-foreground mb-4" style={{ fontFamily: 'var(--font-space)' }}>
-                Add staff members to generate blank training reports for each person.
+                Add staff members to generate training reports for each person.
               </p>
               <div className="space-y-4">
                 <div>
@@ -404,17 +419,17 @@ function TrainingReportGenerator() {
                     trainingTopic={trainingSessions[0]?.topic || ''}
                     trainingDate={trainingSessions[0]?.date || ''}
                     trainingHours={trainingSessions[0]?.hours || ''}
+                    referenceNumber={trainingSessions[0]?.referenceNumber || ''}
                     trainingSponsor={trainingSessions[0]?.sponsor || ''}
-                    trainingSite={trainingSessions[0]?.site || 'Epworth Village'}
+                    trainingSite={trainingSessions[0]?.site || ''}
                     contentItems={trainingSessions[0]?.content.map(item => item.value) || []}
-                    primaryColor={"#1E3A5F"}
                   />
                 </div>
               </div>
               {(staffList.length > 1 || trainingSessions.length > 1) && (
                 <p className="text-sm text-muted-foreground mt-4 text-center" style={{ fontFamily: 'var(--font-space)' }}>
                   Showing preview for first staff member and first training session.
-                  All {staffList.length} staff members × {trainingSessions.length} training sessions = {staffList.length * trainingSessions.length} reports will be printed.
+                  All {staffList.length} staff members x {trainingSessions.length} training sessions = {staffList.length * trainingSessions.length} reports will be printed.
                 </p>
               )}
             </Card>
@@ -430,10 +445,10 @@ function TrainingReportGenerator() {
                 trainingTopic={session.topic}
                 trainingDate={session.date}
                 trainingHours={session.hours}
+                referenceNumber={session.referenceNumber}
                 trainingSponsor={session.sponsor}
                 trainingSite={session.site}
                 contentItems={session.content.map(item => item.value)}
-                primaryColor={"#1E3A5F"}
               />
             </div>
           ))

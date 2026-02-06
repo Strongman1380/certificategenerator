@@ -9,8 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Printer, Plus, Trash, User, Users, Palette } from '@phosphor-icons/react'
+import { Printer, Plus, Trash, User, Users } from '@phosphor-icons/react'
 import { toast } from 'sonner'
 import { printWithOrientation } from '@/lib/print'
 
@@ -19,24 +18,12 @@ interface BatchTrainee {
   name: string
 }
 
-type TemplateType = 'classic' | 'modern' | 'elegant' | 'minimal'
-type FontStyle = 'playfair' | 'crimson' | 'serif' | 'sans'
-type BorderStyle = 'double' | 'single' | 'ornate' | 'none'
-
 function CertificateGenerator() {
   const [courseName, setCourseName] = useState('')
   const [trainingHours, setTrainingHours] = useState('')
   const [completionDate, setCompletionDate] = useState(new Date().toISOString().split('T')[0])
   const [directorName, setDirectorName] = useState('Brandon Hinrichs')
-  const [directorTitle, setDirectorTitle] = useState('In-Home Director')
-  const [organizationName, setOrganizationName] = useState('Epworth Family Resources')
-
-  const [template, setTemplate] = useState<TemplateType>('classic')
-  const [primaryColor, setPrimaryColor] = useState('#1E3A5F')
-  const [secondaryColor, setSecondaryColor] = useState('#E8965A')
-  const [accentColor, setAccentColor] = useState('#C47F5C')
-  const [fontStyle, setFontStyle] = useState<FontStyle>('playfair')
-  const [borderStyle, setBorderStyle] = useState<BorderStyle>('double')
+  const [directorTitle, setDirectorTitle] = useState('In Home Director')
 
   const [singleTraineeName, setSingleTraineeName] = useState('')
   const [batchTrainees, setBatchTrainees] = useState<BatchTrainee[]>(() => {
@@ -178,20 +165,6 @@ function CertificateGenerator() {
                     />
                   </div>
 
-                  <div>
-                    <Label htmlFor="organization-name" style={{ fontFamily: 'var(--font-space)' }}>
-                      Organization Name
-                    </Label>
-                    <Input
-                      id="organization-name"
-                      value={organizationName}
-                      onChange={(e) => setOrganizationName(e.target.value)}
-                      placeholder="Your organization name"
-                      className="mt-2"
-                      style={{ fontFamily: 'var(--font-space)' }}
-                    />
-                  </div>
-
                   <Separator className="my-6" />
 
                   <div>
@@ -216,123 +189,10 @@ function CertificateGenerator() {
                       id="director-title"
                       value={directorTitle}
                       onChange={(e) => setDirectorTitle(e.target.value)}
-                      placeholder="In-Home Director"
+                      placeholder="In Home Director"
                       className="mt-2"
                       style={{ fontFamily: 'var(--font-space)' }}
                     />
-                  </div>
-                </div>
-              </Card>
-
-              <Card className="p-6">
-                <h2
-                  className="text-2xl font-semibold mb-6 text-primary flex items-center gap-2"
-                  style={{ fontFamily: 'var(--font-space)' }}
-                >
-                  <Palette weight="duotone" />
-                  Customize Style
-                </h2>
-
-                <div className="space-y-4">
-                  <div>
-                    <Label style={{ fontFamily: 'var(--font-space)' }}>Template Style</Label>
-                    <Select value={template} onValueChange={(v) => setTemplate(v as TemplateType)}>
-                      <SelectTrigger className="mt-2" style={{ fontFamily: 'var(--font-space)' }}>
-                        <SelectValue placeholder="Select template" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="classic">Classic</SelectItem>
-                        <SelectItem value="modern">Modern</SelectItem>
-                        <SelectItem value="elegant">Elegant</SelectItem>
-                        <SelectItem value="minimal">Minimal</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-4">
-                    <div>
-                      <Label style={{ fontFamily: 'var(--font-space)' }}>Primary</Label>
-                      <div className="flex items-center gap-2 mt-2">
-                        <input
-                          type="color"
-                          value={primaryColor}
-                          onChange={(e) => setPrimaryColor(e.target.value)}
-                          className="w-10 h-10 rounded cursor-pointer border"
-                        />
-                        <Input
-                          value={primaryColor}
-                          onChange={(e) => setPrimaryColor(e.target.value)}
-                          className="flex-1"
-                          style={{ fontFamily: 'var(--font-space)' }}
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <Label style={{ fontFamily: 'var(--font-space)' }}>Secondary</Label>
-                      <div className="flex items-center gap-2 mt-2">
-                        <input
-                          type="color"
-                          value={secondaryColor}
-                          onChange={(e) => setSecondaryColor(e.target.value)}
-                          className="w-10 h-10 rounded cursor-pointer border"
-                        />
-                        <Input
-                          value={secondaryColor}
-                          onChange={(e) => setSecondaryColor(e.target.value)}
-                          className="flex-1"
-                          style={{ fontFamily: 'var(--font-space)' }}
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <Label style={{ fontFamily: 'var(--font-space)' }}>Accent</Label>
-                      <div className="flex items-center gap-2 mt-2">
-                        <input
-                          type="color"
-                          value={accentColor}
-                          onChange={(e) => setAccentColor(e.target.value)}
-                          className="w-10 h-10 rounded cursor-pointer border"
-                        />
-                        <Input
-                          value={accentColor}
-                          onChange={(e) => setAccentColor(e.target.value)}
-                          className="flex-1"
-                          style={{ fontFamily: 'var(--font-space)' }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <Label style={{ fontFamily: 'var(--font-space)' }}>Font Style</Label>
-                    <Select value={fontStyle} onValueChange={(v) => setFontStyle(v as FontStyle)}>
-                      <SelectTrigger className="mt-2" style={{ fontFamily: 'var(--font-space)' }}>
-                        <SelectValue placeholder="Select font" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="playfair">Playfair Display</SelectItem>
-                        <SelectItem value="crimson">Crimson Pro</SelectItem>
-                        <SelectItem value="serif">Georgia Serif</SelectItem>
-                        <SelectItem value="sans">Space Grotesk</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div>
-                    <Label style={{ fontFamily: 'var(--font-space)' }}>Border Style</Label>
-                    <Select value={borderStyle} onValueChange={(v) => setBorderStyle(v as BorderStyle)}>
-                      <SelectTrigger className="mt-2" style={{ fontFamily: 'var(--font-space)' }}>
-                        <SelectValue placeholder="Select border" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="double">Double Border</SelectItem>
-                        <SelectItem value="single">Single Border</SelectItem>
-                        <SelectItem value="ornate">Ornate Corner</SelectItem>
-                        <SelectItem value="none">No Border</SelectItem>
-                      </SelectContent>
-                    </Select>
                   </div>
                 </div>
               </Card>
@@ -466,13 +326,6 @@ function CertificateGenerator() {
                       trainingHours={trainingHours}
                       directorName={directorName}
                       directorTitle={directorTitle}
-                      organizationName={organizationName}
-                      template={template}
-                      primaryColor={primaryColor}
-                      secondaryColor={secondaryColor}
-                      accentColor={accentColor}
-                      fontStyle={fontStyle}
-                      borderStyle={borderStyle}
                     />
                   </div>
                 </div>
@@ -497,13 +350,6 @@ function CertificateGenerator() {
               directorName={directorName}
               trainingHours={trainingHours}
               directorTitle={directorTitle}
-              organizationName={organizationName}
-              template={template}
-              primaryColor={primaryColor}
-              secondaryColor={secondaryColor}
-              accentColor={accentColor}
-              fontStyle={fontStyle}
-              borderStyle={borderStyle}
             />
           </div>
         )}
@@ -517,13 +363,6 @@ function CertificateGenerator() {
               trainingHours={trainingHours}
               directorName={directorName}
               directorTitle={directorTitle}
-              organizationName={organizationName}
-              template={template}
-              primaryColor={primaryColor}
-              secondaryColor={secondaryColor}
-              accentColor={accentColor}
-              fontStyle={fontStyle}
-              borderStyle={borderStyle}
             />
           </div>
         ))}

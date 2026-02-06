@@ -3,154 +3,335 @@ import { forwardRef } from 'react'
 interface StaffTrainingReportProps {
   employeeName?: string
   trainingDate?: string
+  referenceNumber?: string
   trainingHours?: string
   trainingSponsor?: string
   trainingSite?: string
   trainingTopic?: string
   contentItems?: string[]
-  primaryColor?: string
 }
 
 export const StaffTrainingReport = forwardRef<HTMLDivElement, StaffTrainingReportProps>(
-  ({ 
+  ({
     employeeName = '',
     trainingDate = '',
+    referenceNumber = '',
     trainingHours = '',
     trainingSponsor = '',
-    trainingSite = 'Epworth Village',
+    trainingSite = '',
     trainingTopic = '',
-    contentItems = ['', '', '', '', '', ''],
-    primaryColor = '#0000EE',
+    contentItems = ['', '', '', '', '', '', '', ''],
   }, ref) => {
+    const formattedDate = trainingDate
+      ? new Date(trainingDate + 'T00:00:00').toLocaleDateString('en-US', {
+          month: '2-digit',
+          day: '2-digit',
+          year: '2-digit'
+        })
+      : ''
+
+    // Ensure we always show 8 bullet lines
+    const items = [...contentItems]
+    while (items.length < 8) items.push('')
+
     return (
       <div ref={ref} className="training-report-wrapper">
         <div className="training-report-container">
-          {/* Header */}
-          <div className="training-report-header">
-            <div className="text-center flex-1">
-              <h1 className="training-report-title">
+          {/* Header row */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            marginBottom: '0.125rem',
+            borderBottom: '1px solid #000',
+            paddingBottom: '0.25rem',
+          }}>
+            <div style={{ width: '20px' }} />
+            <div style={{ flex: 1, textAlign: 'center' }}>
+              <div style={{
+                fontFamily: "'Times New Roman', Times, serif",
+                fontSize: '12pt',
+                fontWeight: 'bold',
+                letterSpacing: '0.05em',
+              }}>
                 EPWORTH VILLAGE, INC.
-              </h1>
+              </div>
             </div>
-            <div className="training-report-doc-number">
+            <div style={{
+              fontFamily: "'Times New Roman', Times, serif",
+              fontSize: '10pt',
+              fontWeight: 'bold',
+            }}>
               2.023
             </div>
           </div>
 
-          <h2 className="training-report-subtitle">
+          {/* Subtitle */}
+          <div style={{
+            textAlign: 'center',
+            fontFamily: "'Times New Roman', Times, serif",
+            fontSize: '10pt',
+            fontWeight: 'bold',
+            textDecoration: 'underline',
+            marginBottom: '1rem',
+            marginTop: '0.25rem',
+          }}>
             STAFF TRAINING REPORT
-          </h2>
+          </div>
 
           {/* Instructions */}
-          <div className="training-report-instructions">
-            <p>
-              Instructions: Complete this Staff Training Report immediately following the training. Forward it to your 
-              immediate supervisor for <span className="underline">review and</span> signature. It will then be forwarded to the Training Coordinator and 
-              be made a permanent part of your personnel/training file.
-            </p>
+          <div style={{
+            fontFamily: "'Times New Roman', Times, serif",
+            fontSize: '7.5pt',
+            lineHeight: 1.4,
+            marginBottom: '1.25rem',
+          }}>
+            <span style={{ fontStyle: 'italic' }}>Instructions:</span> Complete this Staff Training Report immediately following the training. Forward it to your
+            immediate supervisor for review, and signature. It will then be forwarded to the Training Coordinator and
+            be made a permanent part of your personnel/training file.
           </div>
 
           {/* Form Fields */}
-          <div className="training-report-fields">
-            {/* Row 1: Employee Name and Date */}
-            <div className="training-report-row">
-              <div className="training-report-field flex-1">
-                <span className="training-report-label">Employee</span>
-                <span className="training-report-label-link" style={{ color: primaryColor }}>Name:</span>
-                <span className="training-report-input-line flex-1">{employeeName}</span>
+          <div style={{
+            fontFamily: "'Times New Roman', Times, serif",
+            fontSize: '9pt',
+          }}>
+            {/* Row 1: Employee Name + Dates of Training */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: '1.5rem',
+              marginBottom: '0.75rem',
+            }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', flex: 1 }}>
+                <span style={{ whiteSpace: 'nowrap' }}>Employee Name:</span>
+                <span style={{
+                  flex: 1,
+                  borderBottom: '1px solid #000',
+                  minHeight: '1rem',
+                  marginLeft: '0.25rem',
+                  paddingLeft: '0.25rem',
+                  fontSize: '9pt',
+                }}>
+                  {employeeName}
+                </span>
               </div>
-              <div className="training-report-field">
-                <span className="training-report-label">Date of</span>
-                <span className="training-report-label-link" style={{ color: primaryColor }}>Training:</span>
-                <span className="training-report-input-line w-40">
-                  {trainingDate ? new Date(trainingDate).toLocaleDateString('en-US', {
-                    month: '2-digit',
-                    day: '2-digit',
-                    year: '2-digit'
-                  }) : ''}
+              <div style={{ display: 'flex', alignItems: 'baseline' }}>
+                <span style={{ whiteSpace: 'nowrap' }}>Dates of Training:</span>
+                <span style={{
+                  borderBottom: '1px solid #000',
+                  minWidth: '8rem',
+                  minHeight: '1rem',
+                  marginLeft: '0.25rem',
+                  paddingLeft: '0.25rem',
+                  fontSize: '9pt',
+                }}>
+                  {formattedDate}
                 </span>
               </div>
             </div>
 
-            {/* Row 2: Hours, Sponsor, Site */}
-            <div className="training-report-row">
-              <div className="training-report-field">
-                <span className="training-report-label">Total Training Hours:</span>
-                <span className="training-report-input-line w-12">{trainingHours}</span>
+            {/* Row 2: Reference Number + Total Training Hours */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: '1.5rem',
+              marginBottom: '0.75rem',
+            }}>
+              <div style={{ display: 'flex', alignItems: 'baseline' }}>
+                <span style={{ whiteSpace: 'nowrap' }}>Reference Number:</span>
+                <span style={{
+                  borderBottom: '1px solid #000',
+                  minWidth: '8rem',
+                  minHeight: '1rem',
+                  marginLeft: '0.25rem',
+                  paddingLeft: '0.25rem',
+                  fontSize: '9pt',
+                }}>
+                  {referenceNumber}
+                </span>
               </div>
-              <div className="training-report-field">
-                <span className="training-report-label-link" style={{ color: primaryColor }}>Training</span>
-                <span className="training-report-label">&nbsp;Sponsor:</span>
-                <span className="training-report-input-line w-32">{trainingSponsor}</span>
-              </div>
-              <div className="training-report-field">
-                <span className="training-report-label">Training Site:</span>
-                <span className="training-report-site-value" style={{ color: primaryColor }}>{trainingSite}</span>
+              <div style={{ display: 'flex', alignItems: 'baseline' }}>
+                <span style={{ whiteSpace: 'nowrap' }}>Total Training Hours:</span>
+                <span style={{
+                  borderBottom: '1px solid #000',
+                  minWidth: '5rem',
+                  minHeight: '1rem',
+                  marginLeft: '0.25rem',
+                  paddingLeft: '0.25rem',
+                  fontSize: '9pt',
+                }}>
+                  {trainingHours}
+                </span>
               </div>
             </div>
 
-            {/* Row 3: Training Topic */}
-            <div className="training-report-row">
-              <div className="training-report-field flex-1">
-                <span className="training-report-label">Training Topic/Purpose:</span>
-                <span className="training-report-topic-value">{trainingTopic}</span>
+            {/* Row 3: Training Sponsor + Training Site */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: '1.5rem',
+              marginBottom: '0.75rem',
+            }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', flex: 1 }}>
+                <span style={{ whiteSpace: 'nowrap' }}>Training Sponsor:</span>
+                <span style={{
+                  flex: 1,
+                  borderBottom: '1px solid #000',
+                  minHeight: '1rem',
+                  marginLeft: '0.25rem',
+                  paddingLeft: '0.25rem',
+                  fontSize: '9pt',
+                }}>
+                  {trainingSponsor}
+                </span>
               </div>
+              <div style={{ display: 'flex', alignItems: 'baseline' }}>
+                <span style={{ whiteSpace: 'nowrap' }}>Training Site:</span>
+                <span style={{
+                  borderBottom: '1px solid #000',
+                  minWidth: '8rem',
+                  minHeight: '1rem',
+                  marginLeft: '0.25rem',
+                  paddingLeft: '0.25rem',
+                  fontSize: '9pt',
+                }}>
+                  {trainingSite}
+                </span>
+              </div>
+            </div>
+
+            {/* Row 4: Training Topic/Propose */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              marginBottom: '1rem',
+            }}>
+              <span style={{ whiteSpace: 'nowrap' }}>Training Topic/Propose:</span>
+              <span style={{
+                flex: 1,
+                borderBottom: '1px solid #000',
+                minHeight: '1rem',
+                marginLeft: '0.25rem',
+                paddingLeft: '0.25rem',
+                fontSize: '9pt',
+              }}>
+                {trainingTopic}
+              </span>
             </div>
           </div>
 
-          <div className="training-report-divider" />
+          {/* Divider */}
+          <div style={{ borderTop: '1px solid #000', marginBottom: '0.75rem' }} />
 
-          {/* Content Section */}
-          <div className="training-report-content-section">
-            <h3 className="training-report-content-title">Content of this training:</h3>
-            <ul className="training-report-content-list">
-              {contentItems.map((item, index) => (
-                <li key={index} className="training-report-content-item">
-                  <span className="training-report-bullet">•</span>
-                  <span className="training-report-content-line">{item}</span>
-                </li>
+          {/* Content of this training */}
+          <div style={{
+            fontFamily: "'Times New Roman', Times, serif",
+            marginBottom: '1.5rem',
+          }}>
+            <div style={{
+              fontSize: '9pt',
+              fontWeight: 'bold',
+              marginBottom: '0.75rem',
+            }}>
+              Content of this training:
+            </div>
+            <div style={{ paddingLeft: '1.5rem' }}>
+              {items.map((item, index) => (
+                <div key={index} style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '0.5rem',
+                  marginBottom: '0.75rem',
+                }}>
+                  <span style={{ fontSize: '10pt', lineHeight: 1 }}>&#8226;</span>
+                  <span style={{
+                    flex: 1,
+                    borderBottom: '1px solid #000',
+                    minHeight: '1rem',
+                    fontSize: '9pt',
+                    paddingLeft: '0.25rem',
+                  }}>
+                    {item}
+                  </span>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
 
           {/* Attestation */}
-          <div className="training-report-attestation">
-            <p>
-              <em>*By signing this <span className="underline" style={{ color: primaryColor }}>document</span> I attest that I have been given and understand the above cited training material.</em>
-            </p>
+          <div style={{
+            fontFamily: "'Times New Roman', Times, serif",
+            fontSize: '9pt',
+            fontStyle: 'italic',
+            fontWeight: 'bold',
+            marginBottom: '1.5rem',
+          }}>
+            *By signing this document I attest that I have been given and understand the above cited
+            training material.
           </div>
 
-          {/* Signatures Section */}
-          <div className="training-report-signatures">
-            <div className="training-report-signature-column">
-              <div className="training-report-signature-line" />
-              <div className="training-report-signature-label">Employee Signature</div>
+          {/* Signature Section */}
+          <div style={{
+            fontFamily: "'Times New Roman', Times, serif",
+            fontSize: '9pt',
+            display: 'flex',
+            gap: '3rem',
+          }}>
+            {/* Left column - Employee */}
+            <div style={{ flex: 1 }}>
+              <div style={{
+                borderBottom: '1px solid #000',
+                minHeight: '1.75rem',
+                marginBottom: '0.25rem',
+              }} />
+              <div style={{ fontSize: '8pt', marginBottom: '1.25rem' }}>Employee Signature</div>
 
-              <div className="training-report-signature-line mt-8" />
-              <div className="training-report-signature-label">Family Life Specialist</div>
+              <div style={{
+                borderBottom: '1px solid #000',
+                minHeight: '1.25rem',
+                marginBottom: '0.25rem',
+              }} />
+              <div style={{ fontSize: '8pt', marginBottom: '1.25rem' }}>Title</div>
 
-              <div className="training-report-signature-line mt-8" />
-              <div className="training-report-signature-label">
-                {new Date().toLocaleDateString('en-US')}
-              </div>
+              <div style={{
+                borderBottom: '1px solid #000',
+                minHeight: '1.25rem',
+                marginBottom: '0.25rem',
+              }} />
+              <div style={{ fontSize: '8pt' }}>Date</div>
             </div>
 
-            <div className="training-report-signature-column">
-              <div className="training-report-signature-line" />
-              <div className="training-report-signature-label">Supervisor Signature</div>
+            {/* Right column - Trainer */}
+            <div style={{ flex: 1 }}>
+              <div style={{
+                borderBottom: '1px solid #000',
+                minHeight: '1.75rem',
+                marginBottom: '0.25rem',
+              }} />
+              <div style={{ fontSize: '8pt', marginBottom: '1.25rem' }}>Trainer Signature</div>
 
-              <div className="training-report-signature-line mt-8" />
-              <div className="training-report-signature-label">In Home Director</div>
+              <div style={{
+                borderBottom: '1px solid #000',
+                minHeight: '1.25rem',
+                marginBottom: '0.25rem',
+              }} />
+              <div style={{ fontSize: '8pt', marginBottom: '1.25rem' }}>Title</div>
 
-              <div className="training-report-signature-line mt-8" />
-              <div className="training-report-signature-label">
-                {new Date().toLocaleDateString('en-US')}
-              </div>
+              <div style={{
+                borderBottom: '1px solid #000',
+                minHeight: '1.25rem',
+                marginBottom: '0.25rem',
+              }} />
+              <div style={{ fontSize: '8pt' }}>Date</div>
             </div>
           </div>
 
           {/* Footer */}
-          <div className="training-report-footer">
+          <div style={{
+            fontFamily: "'Times New Roman', Times, serif",
+            fontSize: '8pt',
+            marginTop: '1.5rem',
+          }}>
             2.023 Staff Training Report
           </div>
         </div>
